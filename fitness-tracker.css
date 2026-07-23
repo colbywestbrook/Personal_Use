@@ -1,0 +1,258 @@
+:root {
+  color-scheme: dark;
+  --bg: #020404;
+  --card: #0c1220;
+  --text: #f5f7fb;
+  --muted: #9ca3af;
+  --accent: #f1c453;
+  --accent-2: #2563eb;
+  --accent-3: #b91c1c;
+  --border: #2d4368;
+  --shadow: 0 12px 30px rgba(0, 0, 0, 0.45);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Arial, Helvetica, sans-serif;
+  background:
+    radial-gradient(circle at top left, rgba(37, 99, 235, 0.16), transparent 24%),
+    radial-gradient(circle at top right, rgba(185, 28, 28, 0.18), transparent 24%),
+    linear-gradient(180deg, #020404, #09121b 55%, #0a0c13 100%);
+  color: var(--text);
+}
+
+.app-shell {
+  max-width: 920px;
+  margin: 0 auto;
+  padding: 16px 16px 40px;
+}
+
+.hero {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 16px;
+  padding: 14px 16px;
+  border-radius: 18px;
+  background: linear-gradient(90deg, #0b1220, #12345b 45%, #8b1e1e 100%);
+  box-shadow: var(--shadow);
+}
+
+.eyebrow {
+  margin: 0 0 6px;
+  color: var(--muted);
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+h1, h2, h3, p {
+  margin-top: 0;
+}
+
+h1 {
+  margin-bottom: 0;
+  font-size: 1.6rem;
+  color: #f8d66d;
+}
+
+.card {
+  background: linear-gradient(180deg, #0f1a2b, #07111b);
+  border: 1px solid rgba(241, 196, 83, 0.18);
+  border-radius: 18px;
+  padding: 16px;
+  margin-bottom: 16px;
+  box-shadow: var(--shadow);
+}
+
+.entry-form {
+  display: grid;
+  gap: 12px;
+}
+
+input,
+button,
+select,
+textarea {
+  font: inherit;
+}
+
+label {
+  display: grid;
+  gap: 6px;
+  font-weight: 600;
+}
+
+input {
+  width: 100%;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 12px;
+  font-size: 1rem;
+}
+
+button {
+  border: none;
+  border-radius: 12px;
+  padding: 12px 16px;
+  font-size: 1rem;
+  cursor: pointer;
+}
+
+button.primary {
+  background: linear-gradient(90deg, #f1c453, #d4a72c);
+  color: #0b1220;
+  font-weight: 700;
+}
+
+button.secondary {
+  background: linear-gradient(90deg, #2563eb, #9ca3af);
+  color: #f8fafc;
+  font-weight: 700;
+}
+
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.stat-card {
+  min-width: 0;
+}
+
+.stat-card p {
+  color: var(--muted);
+  margin-bottom: 10px;
+  font-weight: 700;
+  font-size: 0.9rem;
+}
+
+.all-time-card .footnote {
+  margin: 8px 0 0;
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: #f1c453;
+}
+
+.hero-actions {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.stat-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 8px 0;
+  border-bottom: 1px solid #e5e7eb;
+}
+
+.stat-row:last-child {
+  border-bottom: none;
+}
+
+.stat-row span {
+  color: #dbeafe;
+  font-weight: 700;
+  font-size: 0.78rem;
+}
+
+.stat-row strong {
+  color: #f1c453;
+  font-size: 1rem;
+}
+
+.chart-header,
+.list-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.legend {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.dot {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  margin-right: 6px;
+}
+
+.dot.sit {
+  background: var(--accent);
+}
+
+.dot.push {
+  background: var(--accent-2);
+}
+
+canvas {
+  width: 100%;
+  max-width: 100%;
+  height: auto;
+  background: #08111a;
+  border-radius: 12px;
+}
+
+.entries-list {
+  display: grid;
+  gap: 10px;
+}
+
+.entry-row {
+  display: grid;
+  grid-template-columns: 1fr auto auto;
+  align-items: center;
+  gap: 10px;
+  padding: 12px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: #0b1320;
+  color: #f5f7fb;
+}
+
+.entry-row strong {
+  color: #f8d66d;
+}
+
+.entry-row div:nth-child(2) {
+  color: #dbeafe;
+  font-weight: 700;
+}
+
+.entry-actions {
+  display: flex;
+  gap: 6px;
+}
+
+.entry-actions button {
+  padding: 8px 10px;
+}
+
+.delete-btn {
+  background: #fee2e2;
+  color: #b91c1c;
+}
+
+@media (min-width: 720px) {
+  .entry-form {
+    grid-template-columns: 1fr 1fr 1fr auto;
+    align-items: end;
+  }
+}

@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#0f172a" />
+  <title>Colby, Get Up & Move Your Ass!</title>
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="stylesheet" href="./fitness-tracker.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="hero">
+      <div>
+        <p class="eyebrow">Personal fitness tracker</p>
+        <h1>Colby, Get Up &amp; Move Your Ass!</h1>
+      </div>
+      <div class="hero-actions">
+        <button id="importBtn" class="secondary">Import CSV</button>
+        <button id="exportBtn" class="secondary">Export CSV</button>
+      </div>
+      <input id="importFile" type="file" accept=".csv" hidden />
+    </header>
+
+    <main>
+      <section class="card form-card">
+        <h2>Log today</h2>
+        <form id="entryForm" class="entry-form">
+          <label>
+            <span>Date</span>
+            <input type="date" id="entryDate" required />
+          </label>
+          <label>
+            <span>Sit-ups</span>
+            <input type="number" id="situps" min="0" step="1" placeholder="0" required />
+          </label>
+          <label>
+            <span>Push-ups</span>
+            <input type="number" id="pushups" min="0" step="1" placeholder="0" required />
+          </label>
+          <button type="submit" class="primary">Save entry</button>
+        </form>
+      </section>
+
+      <section class="stats-grid">
+        <article class="card stat-card">
+          <p>Today</p>
+          <div class="stat-row"><span>Push-ups</span><strong id="todayPush">0</strong></div>
+          <div class="stat-row"><span>Sit-ups</span><strong id="todaySit">0</strong></div>
+        </article>
+        <article class="card stat-card">
+          <p>This week</p>
+          <div class="stat-row"><span>Push-ups</span><strong id="weekPush">0</strong></div>
+          <div class="stat-row"><span>Sit-ups</span><strong id="weekSit">0</strong></div>
+        </article>
+        <article class="card stat-card">
+          <p>This month</p>
+          <div class="stat-row"><span>Push-ups</span><strong id="monthPush">0</strong></div>
+          <div class="stat-row"><span>Sit-ups</span><strong id="monthSit">0</strong></div>
+        </article>
+        <article class="card stat-card">
+          <p>This quarter</p>
+          <div class="stat-row"><span>Push-ups</span><strong id="quarterPush">0</strong></div>
+          <div class="stat-row"><span>Sit-ups</span><strong id="quarterSit">0</strong></div>
+        </article>
+        <article class="card stat-card">
+          <p>This year</p>
+          <div class="stat-row"><span>Push-ups</span><strong id="yearPush">0</strong></div>
+          <div class="stat-row"><span>Sit-ups</span><strong id="yearSit">0</strong></div>
+        </article>
+        <article class="card stat-card all-time-card">
+          <p>All time</p>
+          <div class="stat-row"><span>Push-ups</span><strong id="allPush">0</strong></div>
+          <div class="stat-row"><span>Sit-ups</span><strong id="allSit">0</strong></div>
+          <p class="footnote">* This all started on 7/23/2026.</p>
+        </article>
+      </section>
+
+      <section class="card chart-card">
+        <div class="chart-header">
+          <h2>Trend graph</h2>
+          <div class="legend">
+            <span><i class="dot sit"></i>Sit-ups</span>
+            <span><i class="dot push"></i>Push-ups</span>
+          </div>
+        </div>
+        <canvas id="trendChart" height="260" width="600"></canvas>
+      </section>
+
+      <section class="card list-card">
+        <div class="list-header">
+          <h2>Recent entries</h2>
+        </div>
+        <div id="entriesList" class="entries-list"></div>
+      </section>
+    </main>
+  </div>
+
+  <script src="./fitness-tracker.js"></script>
+</body>
+</html>

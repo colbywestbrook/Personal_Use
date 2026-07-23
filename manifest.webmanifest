@@ -1,0 +1,10 @@
+{
+  "name": "Daily Push & Sit Tracker",
+  "short_name": "Fitness Tracker",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#f8fafc",
+  "theme_color": "#0f172a",
+  "description": "Personal fitness tracker for daily sit-ups and push-ups.",
+  "orientation": "portrait"
+}
