@@ -1,7 +1,6 @@
 const CACHE_NAME = 'fitness-tracker-v2';
 const APP_SHELL = [
-  './',
-  './index.html',
+  './fitness-tracker.html',
   './fitness-tracker.css',
   './fitness-tracker.js',
   './manifest.webmanifest'
