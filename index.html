@@ -22,76 +22,88 @@
       <input id="importFile" type="file" accept=".csv" hidden />
     </header>
 
+    <div class="tab-switcher" role="tablist" aria-label="APP SECTIONS">
+      <button type="button" class="tab-btn active" data-tab="log">LOG</button>
+      <button type="button" class="tab-btn" data-tab="trackers">TRACKERS</button>
+      <button type="button" class="tab-btn" data-tab="trends">TRENDS</button>
+    </div>
+
     <main>
-      <section class="card form-card">
-        <h2>Log today</h2>
-        <form id="entryForm" class="entry-form">
-          <label>
-            <span>Date</span>
-            <input type="date" id="entryDate" required />
-          </label>
-          <label>
-            <span>Sit-ups</span>
-            <input type="number" id="situps" min="0" step="1" placeholder="0" required />
-          </label>
-          <label>
-            <span>Push-ups</span>
-            <input type="number" id="pushups" min="0" step="1" placeholder="0" required />
-          </label>
-          <button type="submit" class="primary">Save entry</button>
-        </form>
-      </section>
+      <section class="tab-panel active" data-panel="log">
+        <section class="card form-card">
+          <h2>LOG TODAY</h2>
+          <form id="entryForm" class="entry-form">
+            <label>
+              <span>DATE</span>
+              <input type="date" id="entryDate" required />
+            </label>
+            <label>
+              <span>SIT-UPS</span>
+              <input type="number" id="situps" min="0" step="1" placeholder="0" required />
+            </label>
+            <label>
+              <span>PUSH-UPS</span>
+              <input type="number" id="pushups" min="0" step="1" placeholder="0" required />
+            </label>
+            <button type="submit" class="primary">SAVE ENTRY</button>
+          </form>
+        </section>
 
-      <section class="stats-grid">
-        <article class="card stat-card">
-          <p>Today</p>
-          <div class="stat-row"><span>Push-ups</span><strong id="todayPush">0</strong></div>
-          <div class="stat-row"><span>Sit-ups</span><strong id="todaySit">0</strong></div>
-        </article>
-        <article class="card stat-card">
-          <p>This week</p>
-          <div class="stat-row"><span>Push-ups</span><strong id="weekPush">0</strong></div>
-          <div class="stat-row"><span>Sit-ups</span><strong id="weekSit">0</strong></div>
-        </article>
-        <article class="card stat-card">
-          <p>This month</p>
-          <div class="stat-row"><span>Push-ups</span><strong id="monthPush">0</strong></div>
-          <div class="stat-row"><span>Sit-ups</span><strong id="monthSit">0</strong></div>
-        </article>
-        <article class="card stat-card">
-          <p>This quarter</p>
-          <div class="stat-row"><span>Push-ups</span><strong id="quarterPush">0</strong></div>
-          <div class="stat-row"><span>Sit-ups</span><strong id="quarterSit">0</strong></div>
-        </article>
-        <article class="card stat-card">
-          <p>This year</p>
-          <div class="stat-row"><span>Push-ups</span><strong id="yearPush">0</strong></div>
-          <div class="stat-row"><span>Sit-ups</span><strong id="yearSit">0</strong></div>
-        </article>
-        <article class="card stat-card all-time-card">
-          <p>All time</p>
-          <div class="stat-row"><span>Push-ups</span><strong id="allPush">0</strong></div>
-          <div class="stat-row"><span>Sit-ups</span><strong id="allSit">0</strong></div>
-          <p class="footnote">* This all started on 7/23/2026.</p>
-        </article>
-      </section>
-
-      <section class="card chart-card">
-        <div class="chart-header">
-          <h2>Trend graph</h2>
-          <div class="legend">
-            <span><i class="dot sit"></i>Sit-ups</span>
-            <span><i class="dot push"></i>Push-ups</span>
+        <section class="card list-card">
+          <div class="list-header">
+            <h2>RECENT ENTRIES</h2>
           </div>
-        </div>
-        <canvas id="trendChart" height="260" width="600"></canvas>
+          <div id="entriesList" class="entries-list"></div>
+        </section>
       </section>
 
-      <section class="card list-card">
-        <div class="list-header">
-          <h2>Recent entries</h2>
-        </div>
-        <div id="entriesList" class="entries-list"></div>
+      <section class="tab-panel" data-panel="trackers">
+        <section class="stats-grid">
+          <article class="card stat-card">
+            <p>TODAY</p>
+            <div class="stat-row"><span>PUSH-UPS</span><strong id="todayPush">0</strong></div>
+            <div class="stat-row"><span>SIT-UPS</span><strong id="todaySit">0</strong></div>
+          </article>
+          <article class="card stat-card">
+            <p>THIS WEEK</p>
+            <div class="stat-row"><span>PUSH-UPS</span><strong id="weekPush">0</strong></div>
+            <div class="stat-row"><span>SIT-UPS</span><strong id="weekSit">0</strong></div>
+          </article>
+          <article class="card stat-card">
+            <p>THIS MONTH</p>
+            <div class="stat-row"><span>PUSH-UPS</span><strong id="monthPush">0</strong></div>
+            <div class="stat-row"><span>SIT-UPS</span><strong id="monthSit">0</strong></div>
+          </article>
+          <article class="card stat-card">
+            <p>THIS QUARTER</p>
+            <div class="stat-row"><span>PUSH-UPS</span><strong id="quarterPush">0</strong></div>
+            <div class="stat-row"><span>SIT-UPS</span><strong id="quarterSit">0</strong></div>
+          </article>
+          <article class="card stat-card">
+            <p>THIS YEAR</p>
+            <div class="stat-row"><span>PUSH-UPS</span><strong id="yearPush">0</strong></div>
+            <div class="stat-row"><span>SIT-UPS</span><strong id="yearSit">0</strong></div>
+          </article>
+          <article class="card stat-card all-time-card">
+            <p>ALL TIME</p>
+            <div class="stat-row"><span>PUSH-UPS</span><strong id="allPush">0</strong></div>
+            <div class="stat-row"><span>SIT-UPS</span><strong id="allSit">0</strong></div>
+            <p class="footnote">*7/23/2026</p>
+          </article>
+        </section>
+      </section>
+
+      <section class="tab-panel" data-panel="trends">
+        <section class="card chart-card">
+          <div class="chart-header">
+            <h2>TREND GRAPH</h2>
+            <div class="legend">
+              <span><i class="dot sit"></i>SIT-UPS</span>
+              <span><i class="dot push"></i>PUSH-UPS</span>
+            </div>
+          </div>
+          <canvas id="trendChart" height="260" width="600"></canvas>
+        </section>
       </section>
     </main>
   </div>

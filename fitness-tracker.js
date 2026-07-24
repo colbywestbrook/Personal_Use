@@ -21,6 +21,8 @@ const situpsInput = document.getElementById('situps');
 const pushupsInput = document.getElementById('pushups');
 const canvas = document.getElementById('trendChart');
 const ctx = canvas.getContext('2d');
+const tabButtons = Array.from(document.querySelectorAll('.tab-btn'));
+const tabPanels = Array.from(document.querySelectorAll('.tab-panel'));
 
 let entries = loadEntries();
 
@@ -190,7 +192,7 @@ function drawChart() {
   if (!recentEntries.length) {
     ctx.fillStyle = '#9ca3af';
     ctx.font = '16px Arial';
-    ctx.fillText('Add entries to see your trend graph.', 35, height / 2);
+    ctx.fillText('ADD ENTRIES TO SEE YOUR TREND GRAPH.', 35, height / 2);
     return;
   }
 
@@ -237,11 +239,11 @@ function drawChart() {
     ctx.fillText(dateLabel, x, height - 24);
   }
 
-  ctx.fillText('Date', width / 2, height - 6);
+  ctx.fillText('DATE', width / 2, height - 6);
   ctx.save();
   ctx.translate(14, height / 2);
   ctx.rotate(-Math.PI / 2);
-  ctx.fillText('Amount', 0, 0);
+  ctx.fillText('AMOUNT', 0, 0);
   ctx.restore();
 
   const getX = (index) => padding.left + xStep * index;
@@ -362,10 +364,29 @@ importFile.addEventListener('change', async (event) => {
 
 window.addEventListener('resize', drawChart);
 
+function activateTab(tabName) {
+  tabButtons.forEach((button) => {
+    button.classList.toggle('active', button.dataset.tab === tabName);
+  });
+
+  tabPanels.forEach((panel) => {
+    panel.classList.toggle('active', panel.dataset.panel === tabName);
+  });
+
+  if (tabName === 'trends') {
+    requestAnimationFrame(drawChart);
+  }
+}
+
+tabButtons.forEach((button) => {
+  button.addEventListener('click', () => activateTab(button.dataset.tab));
+});
+
 function init() {
   dateInput.value = formatDateInput(new Date());
   renderEntries();
   updateSummary();
+  activateTab('log');
   drawChart();
 
   if ('serviceWorker' in navigator) {
